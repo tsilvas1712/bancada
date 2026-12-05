@@ -1,0 +1,385 @@
+{
+  "name": "bancada",
+  "displayName": "Bancada — Database Manager",
+  "description": "Database client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis, with connections saved per project. Gerenciador de bancos de dados com conexões por projeto.",
+  "version": "0.1.0",
+  "publisher": "tsilvas1712",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsilvas1712/bancada.git"
+  },
+  "homepage": "https://github.com/tsilvas1712/bancada#readme",
+  "bugs": {
+    "url": "https://github.com/tsilvas1712/bancada/issues"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e2a3a",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Data Science"
+  ],
+  "keywords": [
+    "database",
+    "database client",
+    "sql",
+    "sql client",
+    "mysql",
+    "mariadb",
+    "postgres",
+    "postgresql",
+    "sql server",
+    "mssql",
+    "sqlite",
+    "mongodb",
+    "redis",
+    "nosql",
+    "query",
+    "laravel",
+    "wsl",
+    "banco de dados"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "workspaceContains:.vscode/database.json"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bancada",
+          "title": "Bancada",
+          "icon": "media/database.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "bancadaResultsPanel",
+          "title": "Resultados",
+          "icon": "media/database.svg"
+        }
+      ]
+    },
+    "views": {
+      "bancada": [
+        {
+          "id": "bancada.connections",
+          "name": "Conexões"
+        }
+      ],
+      "bancadaResultsPanel": [
+        {
+          "id": "bancada.results",
+          "name": "Resultados",
+          "type": "webview"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "bancada.connections",
+        "contents": "Nenhuma conexão salva ainda.\n[Nova conexão](command:bancada.addConnection)\n[Detectar no .env do projeto](command:bancada.detectEnv)\nAs conexões de projeto ficam em .vscode/database.json e as senhas no cofre do sistema."
+      }
+    ],
+    "languages": [
+      {
+        "id": "redis",
+        "aliases": [
+          "Redis"
+        ],
+        "extensions": [
+          ".redis"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "bancada.addConnection",
+        "title": "Nova conexão",
+        "category": "DB",
+        "icon": "$(add)"
+      },
+      {
+        "command": "bancada.detectEnv",
+        "title": "Detectar conexões no .env",
+        "category": "DB",
+        "icon": "$(search)"
+      },
+      {
+        "command": "bancada.openProjectConfig",
+        "title": "Abrir .vscode/database.json",
+        "category": "DB",
+        "icon": "$(json)"
+      },
+      {
+        "command": "bancada.refresh",
+        "title": "Atualizar",
+        "category": "DB",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "bancada.editConnection",
+        "title": "Editar conexão",
+        "category": "DB",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "bancada.duplicateConnection",
+        "title": "Duplicar conexão",
+        "category": "DB"
+      },
+      {
+        "command": "bancada.removeConnection",
+        "title": "Excluir conexão",
+        "category": "DB"
+      },
+      {
+        "command": "bancada.connect",
+        "title": "Conectar",
+        "category": "DB",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "bancada.disconnect",
+        "title": "Desconectar",
+        "category": "DB",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "bancada.newConsole",
+        "title": "Novo console",
+        "category": "DB",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "bancada.openData",
+        "title": "Ver dados",
+        "category": "DB",
+        "icon": "$(table)"
+      },
+      {
+        "command": "bancada.copyName",
+        "title": "Copiar nome",
+        "category": "DB"
+      },
+      {
+        "command": "bancada.execute",
+        "title": "Executar instrução (seleção ou sob o cursor)",
+        "category": "DB",
+        "icon": "$(play)"
+      },
+      {
+        "command": "bancada.executeAll",
+        "title": "Executar arquivo inteiro",
+        "category": "DB",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "bancada.attachConsole",
+        "title": "Vincular arquivo a uma conexão",
+        "category": "DB",
+        "icon": "$(database)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "bancada.addConnection",
+          "when": "view == bancada.connections",
+          "group": "navigation@1"
+        },
+        {
+          "command": "bancada.refresh",
+          "when": "view == bancada.connections",
+          "group": "navigation@2"
+        },
+        {
+          "command": "bancada.detectEnv",
+          "when": "view == bancada.connections",
+          "group": "navigation@3"
+        },
+        {
+          "command": "bancada.openProjectConfig",
+          "when": "view == bancada.connections",
+          "group": "more"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "bancada.newConsole",
+          "when": "view == bancada.connections && viewItem =~ /^(conn|node\\.database|node\\.schema)/",
+          "group": "inline@1"
+        },
+        {
+          "command": "bancada.openData",
+          "when": "view == bancada.connections && viewItem =~ /openable/",
+          "group": "inline@2"
+        },
+        {
+          "command": "bancada.newConsole",
+          "when": "view == bancada.connections && viewItem =~ /^(conn|node\\.database|node\\.schema)/",
+          "group": "1_main@1"
+        },
+        {
+          "command": "bancada.connect",
+          "when": "view == bancada.connections && viewItem == conn.off",
+          "group": "1_main@2"
+        },
+        {
+          "command": "bancada.disconnect",
+          "when": "view == bancada.connections && viewItem == conn.on",
+          "group": "1_main@3"
+        },
+        {
+          "command": "bancada.openData",
+          "when": "view == bancada.connections && viewItem =~ /openable/",
+          "group": "1_main@1"
+        },
+        {
+          "command": "bancada.refresh",
+          "when": "view == bancada.connections",
+          "group": "2_misc@1"
+        },
+        {
+          "command": "bancada.copyName",
+          "when": "view == bancada.connections && viewItem =~ /^node/",
+          "group": "2_misc@2"
+        },
+        {
+          "command": "bancada.editConnection",
+          "when": "view == bancada.connections && viewItem =~ /^conn/",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "bancada.duplicateConnection",
+          "when": "view == bancada.connections && viewItem =~ /^conn/",
+          "group": "3_edit@2"
+        },
+        {
+          "command": "bancada.removeConnection",
+          "when": "view == bancada.connections && viewItem =~ /^conn/",
+          "group": "3_edit@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "bancada.execute",
+          "when": "bancada.consoleAttached",
+          "group": "navigation@1"
+        },
+        {
+          "command": "bancada.attachConsole",
+          "when": "editorLangId == sql || editorLangId == redis || bancada.consoleAttached",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "bancada.editConnection",
+          "when": "false"
+        },
+        {
+          "command": "bancada.duplicateConnection",
+          "when": "false"
+        },
+        {
+          "command": "bancada.removeConnection",
+          "when": "false"
+        },
+        {
+          "command": "bancada.connect",
+          "when": "false"
+        },
+        {
+          "command": "bancada.disconnect",
+          "when": "false"
+        },
+        {
+          "command": "bancada.openData",
+          "when": "false"
+        },
+        {
+          "command": "bancada.copyName",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "bancada.execute",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorTextFocus && bancada.consoleAttached"
+      },
+      {
+        "command": "bancada.executeAll",
+        "key": "ctrl+shift+enter",
+        "mac": "cmd+shift+enter",
+        "when": "editorTextFocus && bancada.consoleAttached"
+      }
+    ],
+    "configuration": {
+      "title": "Bancada",
+      "properties": {
+        "bancada.maxRows": {
+          "type": "number",
+          "default": 1000,
+          "description": "Máximo de linhas trazidas por consulta no console."
+        },
+        "bancada.openDataLimit": {
+          "type": "number",
+          "default": 200,
+          "description": "Limite usado no comando 'Ver dados' (SELECT ... LIMIT N)."
+        },
+        "bancada.pageSize": {
+          "type": "number",
+          "default": 100,
+          "description": "Linhas por página na grade de resultados."
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": ".vscode/database.json",
+        "url": "./media/database.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package --no-dependencies",
+    "publish:vscode": "vsce publish --no-dependencies",
+    "publish:openvsx": "npx --yes ovsx publish --no-dependencies",
+    "vscode:prepublish": "node esbuild.js --production"
+  },
+  "dependencies": {
+    "ioredis": "^5.4.1",
+    "mongodb": "^6.10.0",
+    "mssql": "^11.0.1",
+    "mysql2": "^3.11.0",
+    "pg": "^8.13.0",
+    "sql.js": "^1.11.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/mssql": "^9.1.5",
+    "@types/node": "^20.14.0",
+    "@types/pg": "^8.11.10",
+    "@types/sql.js": "^1.4.9",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

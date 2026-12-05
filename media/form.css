@@ -1,0 +1,39 @@
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  padding: 20px 28px;
+  max-width: 640px;
+}
+h2 { font-weight: 600; margin: 0 0 16px; }
+.types { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.types button { padding: 6px 12px; }
+.types button.active {
+  background: var(--vscode-button-background); color: var(--vscode-button-foreground);
+}
+.row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 8px; margin-bottom: 10px; }
+.row.inline { grid-template-columns: 150px 1fr 90px 70px; }
+label { color: var(--vscode-descriptionForeground); }
+input[type=text], input[type=password], input[type=number], select {
+  background: var(--vscode-input-background); color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border)); padding: 4px 6px; font: inherit; width: 100%;
+  box-sizing: border-box; outline: none;
+}
+input:focus, select:focus { border-color: var(--vscode-focusBorder); }
+.check { display: flex; align-items: center; gap: 6px; color: var(--vscode-foreground); }
+.hint { color: var(--vscode-descriptionForeground); font-size: 90%; grid-column: 2; margin-top: -4px; }
+.section { margin: 18px 0 8px; font-weight: 600; border-top: 1px solid var(--vscode-panel-border); padding-top: 14px; }
+button {
+  background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground);
+  border: none; padding: 6px 14px; cursor: pointer; font: inherit;
+}
+button:hover { background: var(--vscode-button-secondaryHoverBackground); }
+button.primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+button.primary:hover { background: var(--vscode-button-hoverBackground); }
+.actions { display: flex; gap: 8px; margin-top: 22px; align-items: center; }
+.status { margin-left: 8px; white-space: pre-wrap; }
+.status.ok { color: var(--vscode-testing-iconPassed, #3c3); }
+.status.err { color: var(--vscode-errorForeground); }
+.hidden { display: none !important; }
+.file-row { display: flex; gap: 6px; }
+.right { text-align: right; }
