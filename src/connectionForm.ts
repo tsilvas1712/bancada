@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { ConnectionManager } from './connectionManager';
 import { ConnectionStore } from './connectionStore';
+import { describeError } from './drivers/util';
 import { DB_TYPES, StoredConnection } from './types';
 
 interface FormData {
@@ -93,7 +94,8 @@ export class ConnectionForm {
           await manager.test(conn, password);
           panel.webview.postMessage({ type: 'testResult', ok: true, message: 'Conexão bem-sucedida!' });
         } catch (e) {
-          panel.webview.postMessage({ type: 'testResult', ok: false, message: (e as Error).message });
+          const target = conn.type === 'sqlite' ? conn.file : conn.url || (conn.host ? `${conn.host}${conn.port ? ':' + conn.port : ''}` : undefined);
+          panel.webview.postMessage({ type: 'testResult', ok: false, message: describeError(e, target) });
         }
       }
       if (m.type === 'save') {
@@ -110,7 +112,7 @@ export class ConnectionForm {
           );
           panel.dispose();
         } catch (e) {
-          panel.webview.postMessage({ type: 'testResult', ok: false, message: (e as Error).message });
+          panel.webview.postMessage({ type: 'testResult', ok: false, message: describeError(e) });
         }
       }
     });

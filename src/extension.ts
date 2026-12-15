@@ -1,4 +1,5 @@
 import * as crypto from 'crypto';
+import { describeError } from './drivers/util';
 import * as vscode from 'vscode';
 import { ConnectionForm } from './connectionForm';
 import { ConnectionManager } from './connectionManager';
@@ -49,7 +50,7 @@ export async function activate(ctx: vscode.ExtensionContext) {
         try {
           await fn(...args);
         } catch (e) {
-          vscode.window.showErrorMessage(`Bancada: ${(e as Error).message}`);
+          vscode.window.showErrorMessage(`Bancada: ${describeError(e)}`, { modal: false });
         }
       }),
     );

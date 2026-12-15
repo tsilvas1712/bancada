@@ -1,4 +1,5 @@
 import * as path from 'path';
+import { describeError } from './drivers/util';
 import * as vscode from 'vscode';
 import { ConnectionStore } from './connectionStore';
 import { createDriver } from './drivers';
@@ -44,8 +45,8 @@ export class ConnectionManager implements vscode.Disposable {
           return await this.tryOpen(conn, password);
         } catch (e) {
           // Senha ausente ou errada (ex.: database.json vindo de um colega): pede e tenta de novo.
-          if (conn.type === 'sqlite' || !AUTH_ERROR.test(String((e as Error).message))) throw e;
-          const typed = await askPassword(conn, (e as Error).message);
+          if (conn.type === 'sqlite' || !AUTH_ERROR.test(describeError(e))) throw e;
+          const typed = await askPassword(conn, describeError(e));
           if (typed === undefined) throw e;
           const driver = await this.tryOpen(conn, typed);
           if (conn.savePassword !== false) await this.store.setPassword(conn.id, typed);

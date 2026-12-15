@@ -36,7 +36,9 @@ export class MssqlDriver implements Driver {
 
   async children(parent?: NodeData): Promise<NodeData[]> {
     if (!parent) {
-      const rows = await this.q('SELECT name FROM sys.databases WHERE HAS_DBACCESS(name) = 1 ORDER BY database_id <= 4, name');
+      let rows = await this.q('SELECT name FROM sys.databases WHERE HAS_DBACCESS(name) = 1 ORDER BY database_id <= 4, name');
+      // com banco padrão definido, mostra apenas ele
+      if (this.cfg.database) rows = rows.filter((r) => r.name === this.cfg.database);
       return rows.map((r) => ({
         kind: 'database',
         label: String(r.name),

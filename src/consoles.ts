@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { ConnectionManager } from './connectionManager';
 import { ConnectionStore } from './connectionStore';
-import { blockAt, statementAt } from './drivers/util';
+import { blockAt, describeError, statementAt } from './drivers/util';
 import { ResultsView } from './resultsView';
 import { DB_TYPES, StoredConnection } from './types';
 
@@ -196,7 +196,7 @@ export class Consoles implements vscode.Disposable {
     } catch (e) {
       await this.results.show({
         connection: conn.name,
-        results: [{ title: 'Erro', columns: [], rows: [], error: (e as Error).message, durationMs: 0 }],
+        results: [{ title: 'Erro', columns: [], rows: [], error: describeError(e), durationMs: 0 }],
       });
     }
   }

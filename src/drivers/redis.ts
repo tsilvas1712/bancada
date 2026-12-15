@@ -204,7 +204,7 @@ function formatReply(cmd: string, args: string[], reply: unknown, max: number): 
     for (let i = 0; i + 1 < arr.length && rows.length < max; i += 2) rows.push([cell(arr[i]), cell(arr[i + 1])]);
     return { columns: [a, b], rows, truncated: arr.length / 2 > max };
   };
-  if (reply === null) return { columns: ['valor'], rows: [[null]], message: '(nil)' };
+  if (reply === null) return { columns: ['valor'], rows: [], message: '(nil)' };
   if (!Array.isArray(reply)) {
     // JSON.GET devolve texto JSON: mostra formatado
     return { columns: ['valor'], rows: [[cell(reply)]] };

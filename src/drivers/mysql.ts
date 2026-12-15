@@ -49,7 +49,9 @@ export class MysqlDriver implements Driver {
   async children(parent?: NodeData): Promise<NodeData[]> {
     if (!parent) {
       const rows = await this.q('SHOW DATABASES');
-      const names = rows.map((r) => String(Object.values(r)[0]));
+      let names = rows.map((r) => String(Object.values(r)[0]));
+      // com banco padrão definido, mostra apenas ele
+      if (this.cfg.database) names = names.filter((n) => n === this.cfg.database);
       names.sort((a, b) => Number(SYSTEM_DBS.has(a)) - Number(SYSTEM_DBS.has(b)) || a.localeCompare(b));
       return names.map((db) => ({
         kind: 'database',

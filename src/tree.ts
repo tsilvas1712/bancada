@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { describeError } from './drivers/util';
 import { ConnectionManager } from './connectionManager';
 import { ConnectionStore } from './connectionStore';
 import { DB_TYPES, NodeData, StoredConnection } from './types';
@@ -95,7 +96,7 @@ export class DatabaseTree implements vscode.TreeDataProvider<TreeElement> {
       if (!nodes.length) return [{ type: 'message', label: 'vazio', icon: 'dash' }];
       return nodes.map((data) => ({ type: 'node', conn, data, parentKey }));
     } catch (e) {
-      return [{ type: 'message', label: `Erro: ${(e as Error).message}`, icon: 'error' }];
+      return [{ type: 'message', label: `Erro: ${describeError(e).split("\n")[0]}`, icon: 'error' }];
     }
   }
 

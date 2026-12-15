@@ -190,8 +190,54 @@ export async function timed<T>(fn: () => Promise<T>): Promise<[T, number]> {
   return [r, Date.now() - t];
 }
 
+const HINTS: Record<string, string> = {
+  ECONNREFUSED: 'Nada está escutando nesse host/porta. Verifique se o servidor está rodando e se host e porta estão corretos.',
+  ENOTFOUND: 'Host não encontrado. Verifique o endereço digitado e o DNS.',
+  EAI_AGAIN: 'Falha ao resolver o endereço (DNS). Verifique a rede.',
+  ETIMEDOUT: 'Tempo esgotado. O host pode estar inacessível, bloqueado por firewall/VPN ou com a porta errada.',
+  ECONNRESET: 'O servidor encerrou a conexão. Verifique SSL/TLS e se o servidor aceita conexões deste endereço.',
+  EHOSTUNREACH: 'Host inacessível. Verifique a rede/VPN.',
+  ER_ACCESS_DENIED_ERROR: 'Usuário ou senha incorretos, ou sem permissão para este host.',
+  ER_BAD_DB_ERROR: 'O banco de dados informado não existe.',
+  '28P01': 'Usuário ou senha incorretos.',
+  '28000': 'Autenticação recusada. Verifique usuário, senha e as regras de acesso do servidor.',
+  '3D000': 'O banco de dados informado não existe.',
+  ELOGIN: 'Falha de login. Verifique usuário, senha e o banco informado.',
+  ENOENT: 'Arquivo não encontrado. Verifique o caminho.',
+};
+
+/** Monta uma mensagem de erro útil: texto, código, destino e uma dica quando conhecida. */
+export function describeError(e: unknown, target?: string): string {
+  const parts: string[] = [];
+  const codes: string[] = [];
+  const seen = new Set<unknown>();
+  const walk = (err: unknown) => {
+    if (err === null || err === undefined || seen.has(err)) return;
+    seen.add(err);
+    if (!(err instanceof Error)) {
+      const t = String(err);
+      if (t && !parts.includes(t)) parts.push(t);
+      return;
+    }
+    const x = err as Error & { code?: unknown; sqlMessage?: string; errors?: unknown[]; cause?: unknown; address?: string; port?: number };
+    const msg = (x.sqlMessage || x.message || '').trim();
+    if (msg && !parts.includes(msg)) parts.push(msg);
+    if (x.code !== undefined && String(x.code)) codes.push(String(x.code));
+    if (x.address && x.port && !parts.some((p) => p.includes(`${x.address}:${x.port}`))) parts.push(`${x.address}:${x.port}`);
+    x.errors?.forEach(walk);
+    walk(x.cause);
+  };
+  walk(e);
+  const code = codes.find((c) => HINTS[c]) ?? codes[0];
+  let out = parts.join(' — ') || (e instanceof Error ? e.name : '') || 'Erro desconhecido';
+  if (code && !out.includes(code)) out += ` [${code}]`;
+  if (target) out = `Falha ao conectar em ${target}\n${out}`;
+  if (code && HINTS[code]) out += `\n\n${HINTS[code]}`;
+  return out;
+}
+
 export function errorResult(title: string, e: unknown, durationMs = 0): QueryResult {
-  const msg = e instanceof Error ? e.message : String(e);
+  const msg = describeError(e);
   return { title, columns: [], rows: [], error: msg, durationMs };
 }
 

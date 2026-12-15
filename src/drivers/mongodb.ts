@@ -49,6 +49,8 @@ export class MongoDriver implements Driver {
         // usuário sem permissão de listar: mostra só o banco configurado
         names = [{ name: this.defaultDb() }];
       }
+      // com banco padrão definido, mostra apenas ele
+      if (this.cfg.database) names = [names.find((d) => d.name === this.cfg.database) ?? { name: this.cfg.database }];
       return names.map((d) => ({
         kind: 'database',
         label: d.name,
