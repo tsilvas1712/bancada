@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Connection errors now show the target, error code and a hint (no more empty "Bancada:" messages)
+- With a default database set, MySQL, SQL Server and MongoDB list only that database
+- Redis: a `nil` reply returns 0 rows instead of a fake `NULL` row
+
 ## 0.1.0
 
 First release.

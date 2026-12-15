@@ -2,7 +2,7 @@
   "name": "bancada",
   "displayName": "Bancada — Database Manager",
   "description": "Database client for MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, MongoDB and Redis, with connections saved per project. Gerenciador de bancos de dados com conexões por projeto.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "tsilvas1712",
   "license": "MIT",
   "repository": {
