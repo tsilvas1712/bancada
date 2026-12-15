@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Redis: a `nil` reply shows a single `NULL` row again (reverts the 0.1.1 change)
+
 ## 0.1.1
 
 - Connection errors now show the target, error code and a hint (no more empty "Bancada:" messages)
