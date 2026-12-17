@@ -1,0 +1,12 @@
+{
+  "connections": [
+    {
+      "id": "527309a6-b156-40d6-9894-60237178de71",
+      "name": "Redis",
+      "type": "redis",
+      "host": "localhost",
+      "port": 6379,
+      "savePassword": true
+    }
+  ]
+}
